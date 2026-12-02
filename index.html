@@ -3,96 +3,105 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#170b2c">
-<title>EmpireOS | Your Money, In Motion</title>
+<title>EmpireOS</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#10091c;color:white;font-family:Arial,sans-serif}
-header{background:#211039;padding:22px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold;color:#c69aff}
-button{background:#853de0;color:white;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;margin:4px}
-main{padding:20px;max-width:850px;margin:auto}
+header{background:#211039;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:bold;color:#c69aff}
+main{padding:18px;max-width:850px;margin:auto}
 h2{color:#d2a9ff}
 .card{background:#211630;border:1px solid #49305e;padding:18px;border-radius:14px;margin:14px 0}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .service{background:#2b1b40;padding:20px 8px;border-radius:12px;text-align:center}
+button{background:#853de0;color:white;border:0;padding:12px 16px;border-radius:9px;font-weight:bold;margin:4px}
 input{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:1px solid #76549b;background:#170f22;color:white}
-.small{color:#b9a9c8;font-size:13px}
+.small,.hint{color:#b9a9c8;font-size:13px}
+.hidden,[hidden]{display:none!important}
+.active{background:#a65af0}
 footer{text-align:center;padding:25px;color:#b9a9c8}
+dialog{background:#211630;color:white;border:1px solid #76549b;border-radius:14px;max-width:90%;width:450px}
+dialog::backdrop{background:#000b}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">👑 EmpireOS</div>
-<button onclick="show('login')">Login</button>
+<button id="logoutBtn" class="hidden">Log out</button>
 </header>
 <main>
-<div class="card">
+<section id="authView" class="card">
 <h2>Welcome to EmpireOS</h2>
 <p>Your Money, In Motion.</p>
-<p class="small">Your services, wallet and everyday essentials in one place.</p>
-<button onclick="show('register')">Create Account</button>
-<button onclick="show('login')">Sign In</button>
-</div>
+<button id="loginTab" class="active" type="button">Log in</button>
+<button id="registerTab" type="button">Create account</button>
+<form id="authForm">
+<label id="nameLabel" class="hidden">Full name
+<input id="fullName" type="text" autocomplete="name">
+</label>
+<label>Email address
+<input id="email" type="email" required autocomplete="email">
+</label>
+<label>Password
+<input id="password" type="password" required autocomplete="current-password">
+</label>
+<button id="authSubmit" type="submit">Log in</button>
+<p id="authHint" class="hint">Use your account to continue.</p>
+<p id="authMessage"></p>
+</form>
+</section>
 
-<div id="home">
-<h2>EmpirePay Wallet</h2>
+<section id="appView" class="hidden">
 <div class="card">
+<h2>Welcome, <span id="userName"></span></h2>
+<p>Your EmpireOS dashboard.</p>
+</div>
+<div class="card">
+<h2>EmpirePay Wallet</h2>
 <p>Available balance</p>
 <h2>₦0.00</h2>
 <p class="small">Demo display — no real money is stored.</p>
+<button id="walletInfo" type="button">Wallet information</button>
 </div>
 <h2>Our Services</h2>
 <div class="grid">
-<div class="service">📱<br>Airtime</div>
-<div class="service">🌐<br>Data</div>
-<div class="service">⚡<br>Electricity</div>
-<div class="service">💧<br>Water Bills</div>
-<div class="service">📺<br>TV Bills</div>
-<div class="service">⚽<br>Live Football</div>
-<div class="service">🎯<br>Betting</div>
-<div class="service">🏆<br>Score</div>
+<button class="service" data-service="Airtime">📱 Airtime</button>
+<button class="service" data-service="Mobile data">🌐 Data</button>
+<button class="service" data-service="Electricity">⚡ Electrical</button>
+<button class="service" data-service="Water bills">💧 Water Bills</button>
+<button class="service" data-service="TV bills">📺 TV Bills</button>
+<button class="service" data-service="Football scores">⚽ Live Football</button>
+<button class="service" data-service="Betting sites">🎯 Betting</button>
+<button class="service" data-service="Football scores">🏆 Score</button>
 </div>
+<div class="card">
+<h2>Recent activity</h2>
+<p id="emptyActivity" class="small">No activity yet.</p>
+<ul id="activityList"></ul>
 </div>
-
-<div class="card" id="register" hidden>
-<h2>Create Account</h2>
-<input placeholder="Full name">
-<input type="email" placeholder="Email address">
-<input type="password" placeholder="Create password">
-<button onclick="alert('Registration requires secure account setup. This demo does not create accounts.')">Register</button>
-<button onclick="show('home')">Back</button>
-</div>
-
-<div class="card" id="login" hidden>
-<h2>Login</h2>
-<input type="email" placeholder="Email address">
-<input type="password" placeholder="Password">
-<button onclick="alert('Secure login is not connected yet.')">Sign In</button>
-<button onclick="show('home')">Back</button>
-</div>
-
 <div class="card">
 <h2>Owner Access</h2>
-<p class="small">Private owner access will be connected through secure authentication.</p>
-<button onclick="show('login')">Owner Login</button>
+<p class="small">Owner permissions must be configured securely before launch.</p>
 </div>
+</section>
 </main>
-<footer>© 2026 EmpireOS. All rights reserved.</footer>
+<dialog id="serviceDialog">
+<h2 id="dialogTitle"></h2>
+<div id="dialogBody"></div>
+</dialog>
+<footer>© <span id="year"></span> EmpireOS. All rights reserved.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function show(id){
-document.getElementById('home').hidden=true;
-document.getElementById('login').hidden=true;
-document.getElementById('register').hidden=true;
-if(id==='home'){
-document.getElementById('home').hidden=false;
-}else{
-document.getElementById(id).hidden=false;
-}
-}
+window.empireSupabase = window.supabase.createClient(
+  'https://iunvcbucskoloarrfnzv.supabase.co',
+  'sb_publishable_6pSixZE7eDivn2re8gCMMw_iUrp0Ono'
+);
 </script>
+<script src="app.js"></script>
 </body>
-</html>
+  </html>
+
