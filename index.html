@@ -4,96 +4,321 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#170b2c">
+<meta name="theme-color" content="#10091c">
 <title>EmpireOS</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#10091c;color:white;font-family:Arial,sans-serif}
-header{background:#211039;padding:18px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:bold;color:#c69aff}
-main{padding:18px;max-width:850px;margin:auto}
-h2{color:#d2a9ff}
-.card{background:#211630;border:1px solid #49305e;padding:18px;border-radius:14px;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.service{background:#2b1b40;padding:20px 8px;border-radius:12px;text-align:center}
-button{background:#853de0;color:white;border:0;padding:12px 16px;border-radius:9px;font-weight:bold;margin:4px}
-input{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:1px solid #76549b;background:#170f22;color:white}
-.small,.hint{color:#b9a9c8;font-size:13px}
-.hidden,[hidden]{display:none!important}
-.active{background:#a65af0}
-footer{text-align:center;padding:25px;color:#b9a9c8}
-dialog{background:#211630;color:white;border:1px solid #76549b;border-radius:14px;max-width:90%;width:450px}
-dialog::backdrop{background:#000b}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #10091c;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #1b102b;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #38234e;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: #c69aff;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+
+.card {
+  background: #211630;
+  border: 1px solid #49305e;
+  padding: 20px;
+  border-radius: 18px;
+  margin: 16px 0;
+}
+
+h2 {
+  color: #d2a9ff;
+  margin-top: 0;
+}
+
+p {
+  color: #c7b8d6;
+  line-height: 1.5;
+}
+
+.hero {
+  background: linear-gradient(135deg, #6126a9, #28113f);
+  padding: 25px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+}
+
+.hero h2 {
+  color: white;
+  font-size: 25px;
+}
+
+.hero p {
+  color: #eee0ff;
+}
+
+.wallet {
+  background: linear-gradient(135deg, #853de0, #39145e);
+  border: none;
+}
+
+.wallet h2,
+.wallet p {
+  color: white;
+}
+
+.balance {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.services-heading {
+  margin: 28px 0 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.service {
+  background: #211630;
+  border: 1px solid #583a76;
+  border-radius: 17px;
+  color: white;
+  min-height: 125px;
+  padding: 17px 8px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+}
+
+.service:active {
+  background: #49236c;
+  transform: scale(.97);
+}
+
+.service-icon {
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+button {
+  background: #853de0;
+  color: white;
+  border: 0;
+  padding: 13px 17px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 4px;
+}
+
+button:hover {
+  background: #a65af0;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid #76549b;
+  background: #170f22;
+  color: white;
+}
+
+.small, .hint {
+  color: #b9a9c8;
+  font-size: 13px;
+}
+
+.hidden, [hidden] {
+  display: none !important;
+}
+
+.active {
+  background: #a65af0;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #b9a9c8;
+}
+
+dialog {
+  background: #211630;
+  color: white;
+  border: 1px solid #76549b;
+  border-radius: 16px;
+  max-width: 90%;
+  width: 450px;
+}
+
+dialog::backdrop {
+  background: #000b;
+}
+
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">👑 EmpireOS</div>
-<button id="logoutBtn" class="hidden">Log out</button>
+  <div class="logo">👑 EmpireOS</div>
+  <button id="logoutBtn" class="hidden" type="button">Log out</button>
 </header>
+
 <main>
+
 <section id="authView" class="card">
-<h2>Welcome to EmpireOS</h2>
-<p>Your Money, In Motion.</p>
-<button id="loginTab" class="active" type="button">Log in</button>
-<button id="registerTab" type="button">Create account</button>
-<form id="authForm">
-<label id="nameLabel" class="hidden">Full name
-<input id="fullName" type="text" autocomplete="name">
-</label>
-<label>Email address
-<input id="email" type="email" required autocomplete="email">
-</label>
-<label>Password
-<input id="password" type="password" required autocomplete="current-password">
-</label>
-<button id="authSubmit" type="submit">Log in</button>
-<p id="authHint" class="hint">Use your account to continue.</p>
-<p id="authMessage"></p>
-</form>
+  <h2>Welcome to EmpireOS</h2>
+  <p>Your Money, In Motion.</p>
+
+  <button id="loginTab" class="active" type="button">Log in</button>
+  <button id="registerTab" type="button">Create account</button>
+
+  <form id="authForm">
+    <label id="nameLabel" class="hidden">
+      Full name
+      <input id="fullName" type="text" autocomplete="name">
+    </label>
+
+    <label>
+      Email address
+      <input id="email" type="email" required autocomplete="email">
+    </label>
+
+    <label>
+      Password
+      <input id="password" type="password" required autocomplete="current-password">
+    </label>
+
+    <button id="authSubmit" type="submit">Log in</button>
+    <p id="authHint" class="hint">Use your account to continue.</p>
+    <p id="authMessage"></p>
+  </form>
 </section>
 
 <section id="appView" class="hidden">
-<div class="card">
-<h2>Welcome, <span id="userName"></span></h2>
-<p>Your EmpireOS dashboard.</p>
-</div>
-<div class="card">
-<h2>EmpirePay Wallet</h2>
-<p>Available balance</p>
-<h2>₦0.00</h2>
-<p class="small">Demo display — no real money is stored.</p>
-<button id="walletInfo" type="button">Wallet information</button>
-</div>
-<h2>Our Services</h2>
-<div class="grid">
-<button class="service" data-service="Airtime">📱 Airtime</button>
-<button class="service" data-service="Mobile data">🌐 Data</button>
-<button class="service" data-service="Electricity">⚡ Electrical</button>
-<button class="service" data-service="Water bills">💧 Water Bills</button>
-<button class="service" data-service="TV bills">📺 TV Bills</button>
-<button class="service" data-service="Football scores">⚽ Live Football</button>
-<button class="service" data-service="Betting sites">🎯 Betting</button>
-<button class="service" data-service="Football scores">🏆 Score</button>
-</div>
-<div class="card">
-<h2>Recent activity</h2>
-<p id="emptyActivity" class="small">No activity yet.</p>
-<ul id="activityList"></ul>
-</div>
-<div class="card">
-<h2>Owner Access</h2>
-<p class="small">Owner permissions must be configured securely before launch.</p>
-</div>
+
+  <div class="hero">
+    <h2>Welcome, <span id="userName"></span></h2>
+    <p>Everything you need, all in one place.</p>
+  </div>
+
+  <div class="card wallet">
+    <h2>EmpirePay Wallet</h2>
+    <p>Available balance</p>
+    <div class="balance">₦0.00</div>
+    <p class="small">Demo display — no real money is stored.</p>
+    <button id="walletInfo" type="button">Wallet information</button>
+  </div>
+
+  <h2 class="services-heading">Explore Our Services</h2>
+  <p>Choose a service to get started.</p>
+
+  <div class="grid">
+
+    <button class="service" data-service="Airtime" type="button">
+      <span class="service-icon">📱</span>
+      <span>Airtime</span>
+    </button>
+
+    <button class="service" data-service="Mobile data" type="button">
+      <span class="service-icon">🌐</span>
+      <span>Mobile Data</span>
+    </button>
+
+    <button class="service" data-service="Electricity" type="button">
+      <span class="service-icon">⚡</span>
+      <span>Electricity</span>
+    </button>
+
+    <button class="service" data-service="Water bills" type="button">
+      <span class="service-icon">💧</span>
+      <span>Water Bills</span>
+    </button>
+
+    <button class="service" data-service="TV bills" type="button">
+      <span class="service-icon">📺</span>
+      <span>TV Subscription</span>
+    </button>
+
+    <button class="service" data-service="Football scores" type="button">
+      <span class="service-icon">⚽</span>
+      <span>Live Football</span>
+    </button>
+
+    <button class="service" data-service="Betting sites" type="button">
+      <span class="service-icon">🎯</span>
+      <span>Betting</span>
+    </button>
+
+    <button class="service" data-service="Football scores" type="button">
+      <span class="service-icon">🏆</span>
+      <span>Football Scores</span>
+    </button>
+
+  </div>
+
+  <div class="card">
+    <h2>Recent Activity</h2>
+    <p id="emptyActivity" class="small">No activity yet.</p>
+    <ul id="activityList"></ul>
+  </div>
+
+  <div class="card">
+    <h2>Owner Access</h2>
+    <p class="small">Owner permissions must be configured securely before launch.</p>
+  </div>
+
 </section>
 </main>
+
 <dialog id="serviceDialog">
-<h2 id="dialogTitle"></h2>
-<div id="dialogBody"></div>
+  <h2 id="dialogTitle"></h2>
+  <div id="dialogBody"></div>
 </dialog>
-<footer>© <span id="year"></span> EmpireOS. All rights reserved.</footer>
+
+<footer>
+  © <span id="year"></span> EmpireOS. All rights reserved.
+</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 window.empireSupabase = window.supabase.createClient(
@@ -102,6 +327,7 @@ window.empireSupabase = window.supabase.createClient(
 );
 </script>
 <script src="app.js"></script>
+
 </body>
-  </html>
+</html>
 
