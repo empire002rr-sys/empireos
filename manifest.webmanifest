@@ -1,0 +1,10 @@
+{
+  "name": "EmpireOS",
+  "short_name": "EmpireOS",
+  "description": "Everyday digital services in one place",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#08152f",
+  "icons": []
+}

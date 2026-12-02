@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08152f">
+  <meta name="description" content="EmpireOS — everyday services in one place.">
+  <title>EmpireOS</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="EmpireOS home"><span class="logo">EO</span><span>EmpireOS</span></a>
+    <button id="logoutBtn" class="quiet hidden">Sign out</button>
+  </header>
+
+  <main>
+    <section id="authView" class="auth-wrap">
+      <div class="hero">
+        <span class="eyebrow">ONE PLACE. EVERYDAY SERVICES.</span>
+        <h1>Welcome to <span>EmpireOS</span></h1>
+        <p>Your simple home for everyday digital services.</p>
+      </div>
+      <div class="panel auth-panel">
+        <div class="tabs">
+          <button id="loginTab" class="tab active">Log in</button>
+          <button id="registerTab" class="tab">Create account</button>
+        </div>
+        <form id="authForm">
+          <label id="nameLabel" class="hidden">Full name<input id="fullName" autocomplete="name" placeholder="Your full name"></label>
+          <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label>Password<input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters"></label>
+          <button class="primary full" id="authSubmit" type="submit">Log in</button>
+          <p class="hint" id="authHint">Demo account data stays on this device. This is not secure production authentication.</p>
+          <p id="authMessage" class="message" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="welcome">
+        <div><span class="eyebrow">YOUR DASHBOARD</span><h1>Hello, <span id="userName">there</span></h1><p>What would you like to do today?</p></div>
+        <div class="date-chip">EMPIREOS</div>
+      </div>
+      <section class="wallet panel">
+        <div><span class="eyebrow">EMPIREPAY WALLET · DEMO</span><p class="balance-label">Demo balance</p><div class="balance" id="balance">₦0.00</div><p class="hint">Illustration only — no real money is held or transferred.</p></div>
+        <button class="secondary" id="walletInfo">Wallet details</button>
+      </section>
+
+      <h2>Everyday services</h2>
+      <div class="service-grid">
+        <button class="service" data-service="Airtime"><span>📱</span><b>Airtime</b><small>Top up a phone</small></button>
+        <button class="service" data-service="Mobile data"><span>🌐</span><b>Mobile data</b><small>Buy a data plan</small></button>
+        <button class="service" data-service="Electricity"><span>💡</span><b>Electricity</b><small>Pay a power bill</small></button>
+        <button class="service" data-service="Water bills"><span>💧</span><b>Water bills</b><small>Water payments</small></button>
+        <button class="service" data-service="TV bills"><span>📺</span><b>TV bills</b><small>TV subscriptions</small></button>
+        <button class="service" data-service="Football scores"><span>⚽</span><b>Football scores</b><small>Scores and fixtures</small></button>
+        <button class="service" data-service="Betting sites"><span>🎯</span><b>Betting sites</b><small>External websites</small></button>
+        <button class="service" data-service="Empire AI"><span>✦</span><b>Empire AI</b><small>Assistant area</small></button>
+      </div>
+
+      <section class="panel activity">
+        <div class="section-head"><h2>Recent activity</h2><span class="demo-tag">DEMO</span></div>
+        <p id="emptyActivity" class="hint">Your demo activity will appear here.</p>
+        <ul id="activityList"></ul>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="serviceDialog">
+    <form method="dialog" class="dialog-head"><div><span class="eyebrow">EMPIREOS SERVICE</span><h2 id="dialogTitle">Service</h2></div><button class="close" aria-label="Close">×</button></form>
+    <div id="dialogBody"></div>
+  </dialog>
+  <footer>© <span id="year"></span> EmpireOS · Prototype</footer>
+  <script src="app.js"></script>
+</body>
+</html>
