@@ -1,78 +1,98 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#08152f">
-  <meta name="description" content="EmpireOS — everyday services in one place.">
-  <title>EmpireOS</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170b2c">
+<title>EmpireOS | Your Money, In Motion</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10091c;color:white;font-family:Arial,sans-serif}
+header{background:#211039;padding:22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#c69aff}
+button{background:#853de0;color:white;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;margin:4px}
+main{padding:20px;max-width:850px;margin:auto}
+h2{color:#d2a9ff}
+.card{background:#211630;border:1px solid #49305e;padding:18px;border-radius:14px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.service{background:#2b1b40;padding:20px 8px;border-radius:12px;text-align:center}
+input{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:1px solid #76549b;background:#170f22;color:white}
+.small{color:#b9a9c8;font-size:13px}
+footer{text-align:center;padding:25px;color:#b9a9c8}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="EmpireOS home"><span class="logo">EO</span><span>EmpireOS</span></a>
-    <button id="logoutBtn" class="quiet hidden">Sign out</button>
-  </header>
+<header>
+<div class="logo">👑 EmpireOS</div>
+<button onclick="show('login')">Login</button>
+</header>
+<main>
+<div class="card">
+<h2>Welcome to EmpireOS</h2>
+<p>Your Money, In Motion.</p>
+<p class="small">Your services, wallet and everyday essentials in one place.</p>
+<button onclick="show('register')">Create Account</button>
+<button onclick="show('login')">Sign In</button>
+</div>
 
-  <main>
-    <section id="authView" class="auth-wrap">
-      <div class="hero">
-        <span class="eyebrow">ONE PLACE. EVERYDAY SERVICES.</span>
-        <h1>Welcome to <span>EmpireOS</span></h1>
-        <p>Your simple home for everyday digital services.</p>
-      </div>
-      <div class="panel auth-panel">
-        <div class="tabs">
-          <button id="loginTab" class="tab active">Log in</button>
-          <button id="registerTab" class="tab">Create account</button>
-        </div>
-        <form id="authForm">
-          <label id="nameLabel" class="hidden">Full name<input id="fullName" autocomplete="name" placeholder="Your full name"></label>
-          <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-          <label>Password<input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters"></label>
-          <button class="primary full" id="authSubmit" type="submit">Log in</button>
-          <p class="hint" id="authHint">Demo account data stays on this device. This is not secure production authentication.</p>
-          <p id="authMessage" class="message" role="status"></p>
-        </form>
-      </div>
-    </section>
+<div id="home">
+<h2>EmpirePay Wallet</h2>
+<div class="card">
+<p>Available balance</p>
+<h2>₦0.00</h2>
+<p class="small">Demo display — no real money is stored.</p>
+</div>
+<h2>Our Services</h2>
+<div class="grid">
+<div class="service">📱<br>Airtime</div>
+<div class="service">🌐<br>Data</div>
+<div class="service">⚡<br>Electricity</div>
+<div class="service">💧<br>Water Bills</div>
+<div class="service">📺<br>TV Bills</div>
+<div class="service">⚽<br>Live Football</div>
+<div class="service">🎯<br>Betting</div>
+<div class="service">🏆<br>Score</div>
+</div>
+</div>
 
-    <section id="appView" class="hidden">
-      <div class="welcome">
-        <div><span class="eyebrow">YOUR DASHBOARD</span><h1>Hello, <span id="userName">there</span></h1><p>What would you like to do today?</p></div>
-        <div class="date-chip">EMPIREOS</div>
-      </div>
-      <section class="wallet panel">
-        <div><span class="eyebrow">EMPIREPAY WALLET · DEMO</span><p class="balance-label">Demo balance</p><div class="balance" id="balance">₦0.00</div><p class="hint">Illustration only — no real money is held or transferred.</p></div>
-        <button class="secondary" id="walletInfo">Wallet details</button>
-      </section>
+<div class="card" id="register" hidden>
+<h2>Create Account</h2>
+<input placeholder="Full name">
+<input type="email" placeholder="Email address">
+<input type="password" placeholder="Create password">
+<button onclick="alert('Registration requires secure account setup. This demo does not create accounts.')">Register</button>
+<button onclick="show('home')">Back</button>
+</div>
 
-      <h2>Everyday services</h2>
-      <div class="service-grid">
-        <button class="service" data-service="Airtime"><span>📱</span><b>Airtime</b><small>Top up a phone</small></button>
-        <button class="service" data-service="Mobile data"><span>🌐</span><b>Mobile data</b><small>Buy a data plan</small></button>
-        <button class="service" data-service="Electricity"><span>💡</span><b>Electricity</b><small>Pay a power bill</small></button>
-        <button class="service" data-service="Water bills"><span>💧</span><b>Water bills</b><small>Water payments</small></button>
-        <button class="service" data-service="TV bills"><span>📺</span><b>TV bills</b><small>TV subscriptions</small></button>
-        <button class="service" data-service="Football scores"><span>⚽</span><b>Football scores</b><small>Scores and fixtures</small></button>
-        <button class="service" data-service="Betting sites"><span>🎯</span><b>Betting sites</b><small>External websites</small></button>
-        <button class="service" data-service="Empire AI"><span>✦</span><b>Empire AI</b><small>Assistant area</small></button>
-      </div>
+<div class="card" id="login" hidden>
+<h2>Login</h2>
+<input type="email" placeholder="Email address">
+<input type="password" placeholder="Password">
+<button onclick="alert('Secure login is not connected yet.')">Sign In</button>
+<button onclick="show('home')">Back</button>
+</div>
 
-      <section class="panel activity">
-        <div class="section-head"><h2>Recent activity</h2><span class="demo-tag">DEMO</span></div>
-        <p id="emptyActivity" class="hint">Your demo activity will appear here.</p>
-        <ul id="activityList"></ul>
-      </section>
-    </section>
-  </main>
-
-  <dialog id="serviceDialog">
-    <form method="dialog" class="dialog-head"><div><span class="eyebrow">EMPIREOS SERVICE</span><h2 id="dialogTitle">Service</h2></div><button class="close" aria-label="Close">×</button></form>
-    <div id="dialogBody"></div>
-  </dialog>
-  <footer>© <span id="year"></span> EmpireOS · Prototype</footer>
-  <script src="app.js"></script>
+<div class="card">
+<h2>Owner Access</h2>
+<p class="small">Private owner access will be connected through secure authentication.</p>
+<button onclick="show('login')">Owner Login</button>
+</div>
+</main>
+<footer>© 2026 EmpireOS. All rights reserved.</footer>
+<script>
+function show(id){
+document.getElementById('home').hidden=true;
+document.getElementById('login').hidden=true;
+document.getElementById('register').hidden=true;
+if(id==='home'){
+document.getElementById('home').hidden=false;
+}else{
+document.getElementById(id).hidden=false;
+}
+}
+</script>
 </body>
 </html>
